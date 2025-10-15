@@ -18,3 +18,17 @@ export const useGetAllBookigsList = (payload: TCommonSchema["BaseApiPaginationPa
         }
     })
 }
+
+export const useGetBookingDetails = (id: string) => {
+    return useQuery<TBookingModel["getBookingDetailsSuccessResponse"], Error>({
+        queryKey: ["BookingDetails", id],
+        queryFn: async () => {
+            const res = await axiosInstance2.get<TBookingModel["getBookingDetailsSuccessResponse"]>(
+                `${endpoints.bookings.details.replace(":id", id)}`
+              );
+        
+              return res?.data;
+        },
+        enabled: !!id, // Only run the query if id is available
+    })
+}

@@ -26,6 +26,7 @@ export const endpoints = {
     update: '/v1/admin/book',
     delete: '/v1/admin/book',
     status: '/v1/admin/book/status-change',
+    details: '/booking/:id',
   },
   user: {
     users: {

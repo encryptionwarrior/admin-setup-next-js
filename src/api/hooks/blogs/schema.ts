@@ -29,9 +29,9 @@ Location: {
 UserInfo: {
   _id: string
   avatar: TBookingModel["Avatar"]
-  firstName: string
-  lastName: string
-  phoneNumber: string
+  first_name: string
+  last_name: string
+  phone_number: string
 },
 Avatar: {
   url: string
@@ -55,6 +55,9 @@ Avatar2: {
 
     getAllBooksSuccessResponse :TCommonSchema['BaseApiResponse'] &  {
       data: TBookingModel['Data']  
+    }
+    getBookingDetailsSuccessResponse :TCommonSchema['BaseApiResponse'] &  {
+      data: TBookingModel['Booking']  
     }
     
 }
