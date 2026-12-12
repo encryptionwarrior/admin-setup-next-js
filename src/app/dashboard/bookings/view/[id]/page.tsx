@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useParams } from 'next/navigation';
-import { useGetBookingDetails } from '@/api/hooks/blogs/hook';
+import { useGetBookingDetails, useGetBookingServicetimeline } from '@/api/hooks/blogs/hook';
 import PageContainer from '@/components/layout/page-container';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -12,8 +12,11 @@ const BookingDetailsPage = () => {
   const params = useParams();
   const id = params?.id as string;
   const { data, isLoading } = useGetBookingDetails(id);
+  const { data: serviceTimelineData, isLoading: isServiceTimeLoading } = useGetBookingServicetimeline(id);
 
   const booking = data?.data;
+
+  console.log("check data ++++", serviceTimelineData);
 
   return (
     <PageContainer scrollable>
@@ -105,7 +108,7 @@ const BookingDetailsPage = () => {
             </Card>
 
             {/* Mechanic Info */}
-            <Card className='border-border/40 border shadow-sm '>
+            <Card className='border-border/40 border shadow-sm'>
               <CardHeader>
                 <CardTitle className='text-lg font-medium'>
                   Mechanic Information

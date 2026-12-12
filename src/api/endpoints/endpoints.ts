@@ -27,6 +27,7 @@ export const endpoints = {
     delete: '/v1/admin/book',
     status: '/v1/admin/book/status-change',
     details: '/booking/:id',
+    serviceTimeline: '/service-timeline/get/:id',
   },
   user: {
     users: {

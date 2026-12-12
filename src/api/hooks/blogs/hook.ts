@@ -32,3 +32,17 @@ export const useGetBookingDetails = (id: string) => {
         enabled: !!id, // Only run the query if id is available
     })
 }
+
+
+export const useGetBookingServicetimeline = (id: string) => {
+    return useQuery<TBookingModel["getBookingDetailsSuccessResponse"], Error>({
+        queryKey: ["BookingServicetimeline", id],
+        queryFn: async () => {
+            const res = await axiosInstance2.get<TBookingModel["getBookingDetailsSuccessResponse"]>(
+                `${endpoints.bookings.serviceTimeline.replace(":id", id)}`
+              );
+              return res?.data;
+        },
+        enabled: !!id, // Only run the query if id is available
+    })
+}
